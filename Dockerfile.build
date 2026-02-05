@@ -1,0 +1,29 @@
+# Dockerfile para build del frontend
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copiar package files
+COPY package*.json ./
+
+# Instalar dependencias
+RUN npm ci
+
+# Copiar archivos de configuración primero
+COPY .env.production .env.example ./
+
+# Copiar el resto del código
+COPY . .
+
+# DEBUG: Mostrar variables de entorno
+RUN echo "📋 Variables de entorno durante build:" && \
+    cat .env.production
+
+# Build de producción (Vite automáticamente usa .env.production)
+RUN npm run build
+
+# DEBUG: Verificar que el build se completó
+RUN echo "✅ Build completado. Contenido de dist/:" && \
+    ls -la dist/
+
+# El directorio dist/ estará en /app/dist

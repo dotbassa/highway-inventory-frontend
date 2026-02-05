@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  frontend-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+    container_name: org-name-frontend-builder
+    volumes:
+      - ./dist:/app/dist
+    command: sh -c "echo 'Build completado. Los archivos están en ./dist'"
